@@ -27,7 +27,7 @@ public class IngestionService implements CommandLineRunner {
 
     private final VectorStore vectorStore;
 
-    @Value("classpath:/docs/Flexora_FAQ.pdf")
+    @Value("classpath:/docs/Investment_FAQ.pdf")
     private Resource faqPdf;
 
     @Value("${ingestion.enabled:false}")
