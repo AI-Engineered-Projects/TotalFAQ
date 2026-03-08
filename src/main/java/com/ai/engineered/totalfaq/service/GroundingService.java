@@ -1,8 +1,7 @@
-package com.llm.service;
+package com.ai.engineered.totalfaq.service;
 
-
-import com.llm.dtos.GroundingRequest;
-import com.llm.dtos.GroundingResponse;
+import com.ai.engineered.totalfaq.dtos.GroundingRequest;
+import com.ai.engineered.totalfaq.dtos.GroundingResponse;
 import jakarta.annotation.PostConstruct;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -21,7 +20,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;

@@ -1,4 +1,4 @@
-package com.llm.dtos;
+package com.ai.engineered.totalfaq.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 

@@ -1,6 +1,6 @@
-package com.llm.service;
+package com.ai.engineered.totalfaq.service;
 
-import com.llm.utils.RagUtiils;
+import com.ai.engineered.totalfaq.utils.RagUtiils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
@@ -52,7 +52,7 @@ public class IngestionService implements CommandLineRunner {
       //  }
     }
 
-    private void ingestWordDocs(String ingestType, Resource docResource) throws IOException {
+    /*private void ingestWordDocs(String ingestType, Resource docResource) throws IOException {
 
         //  if (ingestionEnabled) { // Commented since we are using API to ingest the docs
         var docs = getWordDocuments(ingestType, docResource);
@@ -60,7 +60,7 @@ public class IngestionService implements CommandLineRunner {
         vectorStore.add(docs);
         log.info("Ingested {} documents from word doc successfully", docs.size());
         //  }
-    }
+    }*/
 
     private void ingestTextDocs(String ingestType, Resource textResource) throws IOException {
         log.info("Ingesting Text Docs");
@@ -84,7 +84,7 @@ public class IngestionService implements CommandLineRunner {
         }
     }
 
-    private List<Document> getWordDocuments(String ingestType, Resource resource) throws IOException {
+    /*private List<Document> getWordDocuments(String ingestType, Resource resource) throws IOException {
         try{
             var docs = new TikaDocumentReader(resource).get();
             return switch (ingestType){
@@ -100,7 +100,7 @@ public class IngestionService implements CommandLineRunner {
             log.error("Error while reading PDF document: {}", e.getMessage());
             throw new RuntimeException("Error while reading PDF document: " + e.getMessage());
         }
-    }
+    }*/
 
     public void ingest(byte[] fileContent, String filename, String ingestType) throws IOException {
 
@@ -118,14 +118,14 @@ public class IngestionService implements CommandLineRunner {
                 log.info("PDF file detected for ingestion: {}", filename);
                 ingestPDFDocs(ingestType, docSource);
             }
-            case "docx" -> {
+           /* case "docx" -> {
                 log.info("DOCX file detected for ingestion: {}", filename);
                 ingestWordDocs(ingestType, docSource);
             }
             case "txt" -> {
                 log.info("Text file detected for ingestion: {}", filename);
                 ingestTextDocs(ingestType, docSource);
-            }
+            }*/
             default -> throw new IllegalArgumentException("Unsupported file type for ingestion: " + fileExtension);
         }
         log.info("Ingestion Completed Successfully");

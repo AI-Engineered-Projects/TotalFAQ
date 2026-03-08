@@ -1,8 +1,8 @@
-package com.llm.controller;
+package com.ai.engineered.totalfaq.controller;
 
-import com.llm.dtos.GroundingRequest;
-import com.llm.dtos.GroundingResponse;
-import com.llm.service.GroundingService;
+import com.ai.engineered.totalfaq.dtos.GroundingRequest;
+import com.ai.engineered.totalfaq.dtos.GroundingResponse;
+import com.ai.engineered.totalfaq.service.GroundingService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;

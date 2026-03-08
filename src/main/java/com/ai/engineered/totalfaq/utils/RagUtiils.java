@@ -1,4 +1,4 @@
-package com.llm.utils;
+package com.ai.engineered.totalfaq.utils;
 
 public class RagUtiils {
 
