@@ -1,8 +1,7 @@
 package com.ai.engineered.totalfaq.service;
 
-import com.ai.engineered.totalfaq.dtos.GroundingRequest;
-import com.ai.engineered.totalfaq.dtos.GroundingResponse;
-import jakarta.annotation.PostConstruct;
+import com.ai.engineered.totalfaq.dtos.TotalFaqRequest;
+import com.ai.engineered.totalfaq.dtos.TotalFaqResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,60 +15,30 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
-public class GroundingService {
+public class TotalFaqService {
 
-    private static final Logger log = LoggerFactory.getLogger(GroundingService.class);
+    private static final Logger log = LoggerFactory.getLogger(TotalFaqService.class);
 
     private final ChatClient chatClient;
-
-    private String handbookContent;
-
-    @Value("classpath:/prompt-templates/RAG-Prompt.st")
-    private Resource ragPrompt;
 
     private final VectorStore vectorStore;
 
     @Value("classpath:/prompt-templates/RAG-QA-Prompt.st")
     private Resource ragQAPrompt;
 
-    public GroundingService(ChatClient.Builder chatClientBuilder, @Qualifier("qaVectorStore") VectorStore vectorStore) {
+    public TotalFaqService(ChatClient.Builder chatClientBuilder, @Qualifier("qaVectorStore") VectorStore vectorStore) {
         this.chatClient = chatClientBuilder.build();
         this.vectorStore = vectorStore;
     }
 
-    public GroundingResponse grounding(GroundingRequest groundingRequest) {
-
-       PromptTemplate promptTemplate = new PromptTemplate(ragPrompt);
-       var promptMessage = promptTemplate.createMessage(Map.of(
-               "input", groundingRequest.prompt(),
-               "context", handbookContent
-       ));
-       var prompt = new Prompt(promptMessage);
-       var response = chatClient.prompt(prompt)
-               .call()
-               .content();
-
-       return new GroundingResponse(response);
-    }
-
-    @PostConstruct
-    public void init() throws IOException {
-        Path path = Paths.get(Objects.requireNonNull(this.getClass().getClassLoader().getResource("docs/technova-handbook.txt")).getPath());
-        handbookContent = Files.readString(path);
-    }
-
-    public GroundingResponse retrieveAnswer(GroundingRequest groundingRequest) {
+    public TotalFaqResponse retrieveAnswer(TotalFaqRequest totalFaqRequest) {
         var results = vectorStore.similaritySearch(SearchRequest.builder()
-                .query(groundingRequest.prompt())
+                .query(totalFaqRequest.prompt())
                 .build());
 
         log.info("results: {} \n size: {}", results, results.size());
@@ -86,17 +55,17 @@ public class GroundingService {
             log.info("Matched context: {}", context);
             PromptTemplate promptTemplate = new PromptTemplate(ragQAPrompt);
             var promptMessage = promptTemplate.createMessage(Map.of(
-                    "input", groundingRequest.prompt(),
+                    "input", totalFaqRequest.prompt(),
                     "context", context
             ));
             var prompt = new Prompt(promptMessage);
             var response = chatClient.prompt(prompt)
                     .call()
                     .content();
-            return new GroundingResponse(response);
+            return new TotalFaqResponse(response);
         } else{
-            log.info("No relevant context found for the query: {}", groundingRequest.prompt());
-             return new GroundingResponse("Sorry, I couldn't find relevant information to answer your question.");
+            log.info("No relevant context found for the query: {}", totalFaqRequest.prompt());
+             return new TotalFaqResponse("Sorry, I couldn't find relevant information to answer your question.");
         }
     }
 
